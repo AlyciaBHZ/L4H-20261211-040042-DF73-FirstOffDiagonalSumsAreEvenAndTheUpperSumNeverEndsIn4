@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge2$ let $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (the first upper diagonal sum, A323724) and $D_1^-=\\sum_{i=2}^{n}M(n)_{i,i-1}$ (the first lower diagonal sum, A323723), where $M(n)$ is the row-serpentine matrix with 1-based entries $j+n(i-1)$ for $i$ odd and $ni-j+1$ for $i$ even. Then $D_1^+$ and $D_1^-$ are both even, and $D_1^+\\not\\equiv4\\pmod{10}$, i.e. the terminal digit of $D_1^+$ is never $4$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source eq. (matrix), 1-based indices: M(n)_{ij} = j + n(i-1) for i odd, n i - j + 1 for i even.\ndef serpEntry (n i j : ℕ) : ℤ :=\n  if i % 2 = 1 then (j : ℤ) + (n : ℤ) * ((i : ℤ) - 1) else (n : ℤ) * i - j + 1\n\n-- Source eq. (upper) with k = 1: D_1^+ = Σ_{i=1}^{n-1} M(n)_{i,i+1} (A323724 for n ≥ 2).\ndef upperSum (n : ℕ) : ℤ := ∑ i ∈ Finset.Icc 1 (n - 1), serpEntry n i (i + 1)\n\n-- Source eq. (lower) with k = 1: D_1^- = Σ_{i=2}^{n} M(n)_{i,i-1} (A323723 for n ≥ 2).\ndef lowerSum (n : ℕ) : ℤ := ∑ i ∈ Finset.Icc 2 n, serpEntry n i (i - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    Even (lowerSum n) ∧ Even (upperSum n) ∧ upperSum n % 10 ≠ 4\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d28b8b7532ab098e03237ad4a82a70ae2ef7524d",
+  "reading": {
+    "en": {
+      "contribution": "The note derives closed forms for the sums along the first diagonal above and the first diagonal below the main diagonal. Evenness follows from the parity of these polynomial expressions, and the terminal digit is settled by a case analysis modulo five.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The sequences and the terminal-digit assertion are due to S. Spezia (A323723, A323724).",
+      "motivation": "These are parity and last-digit observations about OEIS sequences A323723 and A323724, asserted without proof in the entries.",
+      "statement": "For $n\\ge2$ let $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (the first upper diagonal sum, A323724) and $D_1^-=\\sum_{i=2}^{n}M(n)_{i,i-1}$ (the first lower diagonal sum, A323723), where $M(n)$ is the row-serpentine matrix with 1-based entries $j+n(i-1)$ for $i$ odd and $ni-j+1$ for $i$ even. Then $D_1^+$ and $D_1^-$ are both even, and $D_1^+\\not\\equiv4\\pmod{10}$, i.e. the terminal digit of $D_1^+$ is never $4$.",
+      "title": "First off-diagonal sums are even, and the upper sum never ends in 4"
+    },
+    "zh": {
+      "contribution": "本文推出了主对角线上方与下方第一条对角线之和的闭式。偶性由这些多项式表达式的奇偶性得出，末位数字则通过模五的分类讨论解决。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 证明。这些序列及末位数字的断言出自 S. Spezia(A323723、A323724)。",
+      "motivation": "这是关于 OEIS 序列 A323723 与 A323724 的奇偶性和末位数字的观察,条目中未给出证明。",
+      "statement": "对 $n\\ge2$,令 $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$(第一条上对角线之和,A323724),$D_1^-=\\sum_{i=2}^{n}M(n)_{i,i-1}$(第一条下对角线之和,A323723),其中 $M(n)$ 为行蛇形矩阵,按 1 起始下标,$i$ 为奇数时元素为 $j+n(i-1)$,$i$ 为偶数时为 $ni-j+1$。则 $D_1^+$ 与 $D_1^-$ 均为偶数,且 $D_1^+\\not\\equiv4\\pmod{10}$,即 $D_1^+$ 的末位数字永不为 $4$。",
+      "title": "第一条次对角线之和为偶数,且上对角线之和的末位数字不为 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-040042-DF73-FirstOffDiagonalSumsAreEvenAndTheUpperSumNeverEndsIn4",
+  "review_scope": {
+    "boundary_cases": "$n=2$: $D_1^+=2$ and $D_1^-=4$. The sums are positive, so the terminal digit is the residue mod 10.",
+    "correspondence": {
+      "conclusion": "$D_1^-$ and $D_1^+$ are even, and $D_1^+\\not\\equiv4\\pmod{10}$.",
+      "correspondence": "`serpEntry` is the 1-based eq. (matrix) over ℤ. `upperSum` = Σ_{i=1}^{n−1} M_{i,i+1} = D_1^+ (A323724), and `lowerSum` = Σ_{i=2}^{n} M_{i,i−1} = D_1^- (A323723), with `i - 1` exact for i≥2. The conclusions are both sums even and `upperSum n % 10 ≠ 4`. The sums are positive, so this is 'terminal digit not 4'. The statement is quantified over n≥2 as in the source, and n=2 gives sums 2 and 4.",
+      "definitions": "$M(n)$ as in c1. $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (A323724) and $D_1^-=\\sum_{i=2}^nM(n)_{i,i-1}$ (A323723), for $n\\ge2$.",
+      "hypotheses": "$n\\ge2$.",
+      "reviewer": "site-review-PZdnV3JQTB_bQ-si-GbPugUtV4Y3xlNgZWRTRJ9j4XE",
+      "scope": "Original curated target direct-4418745f3b5b89e51e546342 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For $n\\ge2$ let $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (the first upper diagonal sum, A323724) and $D_1^-=\\sum_{i=2}^{n}M(n)_{i,i-1}$ (the first lower diagonal sum, A323723), where $M(n)$ is the row-serpentine matrix with 1-based entries $j+n(i-1)$ for $i$ odd and $ni-j+1$ for $i$ even. Then $D_1^+$ and $D_1^-$ are both even, and $D_1^+\\not\\equiv4\\pmod{10}$, i.e. the terminal digit of $D_1^+$ is never $4$."
+    },
+    "dependencies": "Closed forms (upper)/(lower) with $k=1$ and a case analysis of $m$ mod 5.",
+    "domains": "$n\\in\\mathbb N$; sums in $\\mathbb Z$.",
+    "nonvacuity": "Every $n\\ge2$ qualifies. The checker verifies dimensions up to 100.",
+    "preparer": "site-publication-d28b8b7532ab098e03237ad4a82a70ae2ef7524d",
+    "reviewer": "site-review-PZdnV3JQTB_bQ-si-GbPugUtV4Y3xlNgZWRTRJ9j4XE",
+    "source_sha256": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa",
+    "target_digest": "a1b80316f61a9a147228f78a42fff4652798627ee41dc754219bb0a5fe8745b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 352–354, 330, 332",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The sequences and the terminal-digit assertion are due to S. Spezia (A323723, A323724).",
+    "revision": "d28b8b7532ab098e03237ad4a82a70ae2ef7524d",
+    "sha256": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa"
+  },
+  "source_digest": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa",
+  "sources": {
+    "README.md": {
+      "sha256": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source eq. (matrix), 1-based indices: M(n)_{ij} = j + n(i-1) for i odd, n i - j + 1 for i even.\ndef serpEntry (n i j : ℕ) : ℤ :=\n  if i % 2 = 1 then (j : ℤ) + (n : ℤ) * ((i : ℤ) - 1) else (n : ℤ) * i - j + 1\n\n-- Source eq. (upper) with k = 1: D_1^+ = Σ_{i=1}^{n-1} M(n)_{i,i+1} (A323724 for n ≥ 2).\ndef upperSum (n : ℕ) : ℤ := ∑ i ∈ Finset.Icc 1 (n - 1), serpEntry n i (i + 1)\n\n-- Source eq. (lower) with k = 1: D_1^- = Σ_{i=2}^{n} M(n)_{i,i-1} (A323723 for n ≥ 2).\ndef lowerSum (n : ℕ) : ℤ := ∑ i ∈ Finset.Icc 2 n, serpEntry n i (i - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    Even (lowerSum n) ∧ Even (upperSum n) ∧ upperSum n % 10 ≠ 4\n",
+    "state": "preparing",
+    "target_digest": "a1b80316f61a9a147228f78a42fff4652798627ee41dc754219bb0a5fe8745b2"
+  },
+  "target_id": "proposition"
+}
