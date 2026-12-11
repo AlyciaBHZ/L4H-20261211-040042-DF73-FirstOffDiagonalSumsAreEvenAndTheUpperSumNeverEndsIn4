@@ -24,6 +24,30 @@
           "value": "这是关于 OEIS 序列 A323723 与 A323724 的奇偶性和末位数字的观察,条目中未给出证明。\n\n本文推出了主对角线上方与下方第一条对角线之和的闭式。偶性由这些多项式表达式的奇偶性得出，末位数字则通过模五的分类讨论解决。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=2$: $D_1^+=2$ and $D_1^-=4$. The sums are positive, so the terminal digit is the residue mod 10.",
+        "correspondence": {
+          "conclusion": "$D_1^-$ and $D_1^+$ are even, and $D_1^+\\not\\equiv4\\pmod{10}$.",
+          "correspondence": "`serpEntry` is the 1-based eq. (matrix) over ℤ. `upperSum` = Σ_{i=1}^{n−1} M_{i,i+1} = D_1^+ (A323724), and `lowerSum` = Σ_{i=2}^{n} M_{i,i−1} = D_1^- (A323723), with `i - 1` exact for i≥2. The conclusions are both sums even and `upperSum n % 10 ≠ 4`. The sums are positive, so this is 'terminal digit not 4'. The statement is quantified over n≥2 as in the source, and n=2 gives sums 2 and 4.",
+          "definitions": "$M(n)$ as in c1. $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (A323724) and $D_1^-=\\sum_{i=2}^nM(n)_{i,i-1}$ (A323723), for $n\\ge2$.",
+          "hypotheses": "$n\\ge2$.",
+          "reviewer": "site-review-PZdnV3JQTB_bQ-si-GbPugUtV4Y3xlNgZWRTRJ9j4XE",
+          "scope": "Original curated target direct-4418745f3b5b89e51e546342 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For $n\\ge2$ let $D_1^+=\\sum_{i=1}^{n-1}M(n)_{i,i+1}$ (the first upper diagonal sum, A323724) and $D_1^-=\\sum_{i=2}^{n}M(n)_{i,i-1}$ (the first lower diagonal sum, A323723), where $M(n)$ is the row-serpentine matrix with 1-based entries $j+n(i-1)$ for $i$ odd and $ni-j+1$ for $i$ even. Then $D_1^+$ and $D_1^-$ are both even, and $D_1^+\\not\\equiv4\\pmod{10}$, i.e. the terminal digit of $D_1^+$ is never $4$."
+        },
+        "dependencies": "Closed forms (upper)/(lower) with $k=1$ and a case analysis of $m$ mod 5.",
+        "domains": "$n\\in\\mathbb N$; sums in $\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "a7edb9b503284178e5ac4a294d266d1c76f0045ca28b99e6a6c913362294a0d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a7ab6995431fe8d431ebc5d18f462d90c1e00918f454500b1a7716fd7c2f976"
+        },
+        "nonvacuity": "Every $n\\ge2$ qualifies. The checker verifies dimensions up to 100.",
+        "preparer": "site-publication-d28b8b7532ab098e03237ad4a82a70ae2ef7524d",
+        "reviewer": "site-review-PZdnV3JQTB_bQ-si-GbPugUtV4Y3xlNgZWRTRJ9j4XE",
+        "source_sha256": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa",
+        "target_digest": "a1b80316f61a9a147228f78a42fff4652798627ee41dc754219bb0a5fe8745b2"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d28b8b7532ab098e03237ad4a82a70ae2ef7524d",
         "sha256": "bd9a6e68b4b1dccc7d3e73ce9afd00c7cf5ef594d8fa4d42ad916ad47a48b3fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1b80316f61a9a147228f78a42fff4652798627ee41dc754219bb0a5fe8745b2"
     }
   }
